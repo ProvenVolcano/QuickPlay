@@ -10,15 +10,18 @@ class $modify(MyCustomSongWidget, CustomSongWidget) {
               bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2,
               bool unkBool3);
 
-    void activateDownloadButton() const;
+    void activateDownloadButton();
 
-    // Spusti se pri nacteni levelu s neznamou songou, po odstraneni songy a leveu a znovunacteni se uz nevola
-    void loadSongInfoFinished(SongInfoObject *object) override;
+    //void loadSongInfoFinished(SongInfoObject *object) override;
 
+    bool setAllSoundsDownloaded();
 
-    void setAllSoundsDownloaded();
+    void tryCheckStartLevel();
 
-    // spusti se pro kazdy stazeni song a mozna SFX
+    void setAllSoundsDownloadedWrapper();
+
+    void updateSongInfo();
+
     //void downloadAssetFinished(int id, GJAssetType type);
 };
 

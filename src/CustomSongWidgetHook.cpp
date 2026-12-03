@@ -22,7 +22,7 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         // songy jsou stahnute -> kod na spusteni levelu
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
-            CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::setAllSoundsDownloaded)),
+            CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::setAllSoundsDownloadedWrapper)),
             nullptr
         ));
         return true;
@@ -40,30 +40,54 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         return true;
     }*/
 
-    /*this->runAction(CCSequence::create(
-        CCDelayTime::create(0.f),
-        CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::activateDownloadButton)),
-        nullptr
-    ));*/
-    //activateDownloadButton();
+    if (clickedMyButton) {
+        this->runAction(CCSequence::create(
+            CCDelayTime::create(0.f),
+            CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::activateDownloadButton)),
+            nullptr
+        ));
+    }
     return true;
 }
 
-void MyCustomSongWidget::setAllSoundsDownloaded() {
+void MyCustomSongWidget::setAllSoundsDownloadedWrapper() {
+    setAllSoundsDownloaded();
+}
+
+bool MyCustomSongWidget::setAllSoundsDownloaded() {
     auto temp = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()));
     if (temp != nullptr) {
         temp->m_fields->m_allSoundsDownloaded = true;
+        return true;
     }
+    return false;
 }
 
-void MyCustomSongWidget::activateDownloadButton() const {
+void MyCustomSongWidget::activateDownloadButton() {
     if (m_downloadBtn->isVisible()) {
         m_downloadBtn->activate();
     }
 }
 
+// Mozna zkusit neco s m_hasUndownloadedAssets
+void MyCustomSongWidget::tryCheckStartLevel() {
+    if (!m_downloadBtn->isVisible()) {
+        log::debug("tryCheckStartLevel IF PASSED");
+        if (setAllSoundsDownloaded())
+        static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()))->tryToStartLevel(false);
+    }
+}
+
+void MyCustomSongWidget::updateSongInfo() {
+    log::debug("updateSongInfo hook");
+    log::debug("Vlakno ID: {}", std::this_thread::get_id());
+    CustomSongWidget::updateSongInfo();
+    // mozna se vola moc brzo, m_download button se jeste nenacetlo, takze se level i tak spusti -> no song popup
+    tryCheckStartLevel();
+}
+
 // Spusti se pri nacteni levelu s neznamou songou, po odstraneni songy a leveu a znovunacteni se uz nevola
-void MyCustomSongWidget::loadSongInfoFinished(SongInfoObject *object) {
+/*void MyCustomSongWidget::loadSongInfoFinished(SongInfoObject *object) {
     CustomSongWidget::loadSongInfoFinished(object);
     log::debug("loadSongInfoFinishde hook");
     log::debug("Vlakno ID: {}", std::this_thread::get_id());
@@ -71,7 +95,7 @@ void MyCustomSongWidget::loadSongInfoFinished(SongInfoObject *object) {
     queueInMainThread([this] {
         activateDownloadButton();
     });
-}
+}*/
 
 // spusti se pro kazdy stazeni song a mozna SFX
 /*
