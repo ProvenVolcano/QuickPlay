@@ -50,7 +50,10 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
 }
 
 void MyCustomSongWidget::setAllSoundsDownloaded() {
-    static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()))->m_fields->m_allSoundsDownloaded = true;
+    auto temp = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()));
+    if (temp != nullptr) {
+        temp->m_fields->m_allSoundsDownloaded = true;
+    }
 }
 
 void MyCustomSongWidget::activateDownloadButton() const {
