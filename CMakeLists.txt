@@ -9,7 +9,13 @@ project(QuickPlay VERSION 1.0.0)
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
 # Set up the mod binary
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
+add_library(${PROJECT_NAME} SHARED ${SOURCES}
+        src/LevelInfoLayerHook.cpp
+        src/CustomSongWidgetHook.cpp
+        src/LevelCellHook.hpp
+        src/CustomSongWidgetHook.hpp
+        src/LevelInfoLayerHook.hpp
+)
 
 if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")
