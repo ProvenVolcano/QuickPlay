@@ -17,7 +17,7 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         return false;
     }
 
-    if (!m_downloadBtn->isVisible() && clickedMyButton) {
+    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton) {
         log::debug("CSW if PASSED");
         // songy jsou stahnute -> kod na spusteni levelu
         this->runAction(CCSequence::create(
@@ -40,7 +40,7 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         return true;
     }*/
 
-    if (clickedMyButton) {
+    if (clickedMyButton && !m_cancelDownloadBtn->isVisible()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
             CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::activateDownloadButton)),
@@ -71,7 +71,7 @@ void MyCustomSongWidget::activateDownloadButton() {
 
 // Mozna zkusit neco s m_hasUndownloadedAssets
 void MyCustomSongWidget::tryCheckStartLevel() {
-    if (!m_downloadBtn->isVisible()) {
+    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible()) {
         log::debug("tryCheckStartLevel IF PASSED");
         if (setAllSoundsDownloaded())
         static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()))->tryToStartLevel(false);
@@ -82,7 +82,6 @@ void MyCustomSongWidget::updateSongInfo() {
     log::debug("updateSongInfo hook");
     log::debug("Vlakno ID: {}", std::this_thread::get_id());
     CustomSongWidget::updateSongInfo();
-    // mozna se vola moc brzo, m_download button se jeste nenacetlo, takze se level i tak spusti -> no song popup
     tryCheckStartLevel();
 }
 
