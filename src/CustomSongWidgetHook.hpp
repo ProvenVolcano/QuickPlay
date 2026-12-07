@@ -10,18 +10,29 @@ class $modify(MyCustomSongWidget, CustomSongWidget) {
               bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2,
               bool unkBool3);
 
-    void activateDownloadButton();
+    struct Fields {
+        bool hasMultiAssets = false;
+        bool checker = false;
+        int songCount;
+        int sfxCount;
+        int songsDownloaded = 0;
+        int sfxDownloaded = 0;
+    };
 
-    //void loadSongInfoFinished(SongInfoObject *object) override;
+    int undownloadedAssetsCount(const std::map<int, bool>& m);
+
+    void activateDownloadButton();
 
     bool setAllSoundsDownloaded();
 
     void tryCheckStartLevel();
 
-    void setAllSoundsDownloadedWrapper();
-
     void updateSongInfo();
 
-    //void downloadAssetFinished(int id, GJAssetType type);
+    void downloadAssetFinished(int id, GJAssetType type);
+
+    void updateWithMultiAssets(std::string songList, std::string sfxList, int bytes);
+
+    bool checkSoundsDownloaded();
 };
 

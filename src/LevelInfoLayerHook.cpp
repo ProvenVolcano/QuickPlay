@@ -7,7 +7,6 @@ using namespace geode::prelude;
 
 bool MyLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
     log::debug("LevelInfoLayer init");
-    log::debug("Vlakno ID: {}", std::this_thread::get_id());
     if (!LevelInfoLayer::init(level, challenge)) {
         return false;
     }
@@ -17,7 +16,6 @@ bool MyLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
 }
 
 bool MyLevelInfoLayer::shouldDownloadLevel() {
-    log::debug("Vlakno ID (shouldDownloadLevel): {}", std::this_thread::get_id());
     if (!LevelInfoLayer::shouldDownloadLevel()) {
         log::debug("ShouldDownloadLevel hook false");
         levelDownloaded = true;
@@ -30,20 +28,18 @@ bool MyLevelInfoLayer::shouldDownloadLevel() {
 void MyLevelInfoLayer::onEnterTransitionDidFinish() {
     LevelInfoLayer::onEnterTransitionDidFinish();
     log::debug("on enter transition did finish");
-    log::debug("Vlakno ID: {}", std::this_thread::get_id());
     tryToStartLevel(true);
 }
 
 void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {
     log::debug("tryToStartLevel, allSW: {}, lvlD: {}, clickMB: {}, onEnterTransP: {}, fromEnterTrans: {}",
-        m_fields->m_allSoundsDownloaded, levelDownloaded, clickedMyButton, onEnterTransPlayed, fromOnEnterTransition);
+           m_fields->m_allSoundsDownloaded, levelDownloaded, clickedMyButton, onEnterTransPlayed, fromOnEnterTransition);
 
     if (m_fields->m_allSoundsDownloaded && levelDownloaded && clickedMyButton && !(onEnterTransPlayed && fromOnEnterTransition)) {
         if (fromOnEnterTransition) {
             onEnterTransPlayed = true;
         }
 
-        log::debug("tryToStartLevel IF PASSED");
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
             CCCallFunc::create(this, callfunc_selector(MyLevelInfoLayer::tempOnPlay)),
@@ -60,17 +56,18 @@ void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {
 void MyLevelInfoLayer::levelDownloadFinished(GJGameLevel *level) {
     LevelInfoLayer::levelDownloadFinished(level);
     log::debug("levelDFinished hook");
-    log::debug("Vlakno ID: {}", std::this_thread::get_id());
     levelDownloaded = true;
     tryToStartLevel(false);
 }
 
 void MyLevelInfoLayer::tempOnPlay() {
-    onPlay(nullptr);
+    if (!m_fields->levelStarted) {
+        m_fields->levelStarted = true;
+        onPlay(nullptr);
+    }
 }
 
 void MyLevelInfoLayer::onPlay(CCObject* sender) {
     log::debug("onPLay hook");
-    log::debug("Vlakno ID: {}", std::this_thread::get_id());
     LevelInfoLayer::onPlay(sender);
 }

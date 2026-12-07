@@ -9,6 +9,7 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
     struct Fields {
         bool m_allSoundsDownloaded = false;
+        bool levelStarted = false;
     };
 
     bool init(GJGameLevel* level, bool challenge);

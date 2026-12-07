@@ -10,6 +10,7 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     log::debug("Levelcell loadFromLevel Vlakno ID: {}", std::this_thread::get_id());
     clickedMyButton = false;
     onEnterTransPlayed = false;
+    levelDownloaded = false;
 
     if (level->m_levelType == GJLevelType::Editor) {
         return;
@@ -22,7 +23,6 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         [this](Button *sender) {
             // onClick = the square Get it/View button
             log::debug("! Next level Button clicked !");
-            log::debug("Vlakno ID: {}", std::this_thread::get_id());
             clickedMyButton = true;
             onClick(sender);
         }
