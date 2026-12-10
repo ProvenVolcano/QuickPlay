@@ -11,8 +11,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
         bool m_allSoundsDownloaded = false;
     };
 
-    bool init(GJGameLevel* level, bool challenge);
-
     bool shouldDownloadLevel();
 
     void onEnterTransitionDidFinish() override;

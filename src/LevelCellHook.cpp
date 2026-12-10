@@ -6,12 +6,13 @@ using namespace geode::prelude;
 
 void MyLevelCell::loadFromLevel(GJGameLevel *level) {
 
-    LevelCell::loadFromLevel(level);
-    log::debug("Levelcell loadFromLevel Vlakno ID: {}", std::this_thread::get_id());
     clickedMyButton = false;
     onEnterTransPlayed = false;
     levelDownloaded = false;
     levelStarted = false;
+
+    LevelCell::loadFromLevel(level);
+    log::debug("Levelcell loadFromLevel Vlakno ID: {}", std::this_thread::get_id());
 
     if (level->m_levelType == GJLevelType::Editor) {
         return;

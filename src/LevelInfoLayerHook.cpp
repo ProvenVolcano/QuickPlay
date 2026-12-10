@@ -7,16 +7,6 @@
 
 using namespace geode::prelude;
 
-bool MyLevelInfoLayer::init(GJGameLevel* level, bool challenge) {
-    log::debug("LevelInfoLayer init");
-    if (!LevelInfoLayer::init(level, challenge)) {
-        return false;
-    }
-
-    return true;
-
-}
-
 bool MyLevelInfoLayer::shouldDownloadLevel() {
     if (!LevelInfoLayer::shouldDownloadLevel()) {
         log::debug("ShouldDownloadLevel hook false");
@@ -73,5 +63,6 @@ void MyLevelInfoLayer::tempOnPlay() {
 
 void MyLevelInfoLayer::onPlay(CCObject* sender) {
     log::debug("onPLay hook");
+    clickedMyButton = false;
     LevelInfoLayer::onPlay(sender);
 }
