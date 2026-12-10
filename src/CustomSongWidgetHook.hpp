@@ -10,16 +10,7 @@ class $modify(MyCustomSongWidget, CustomSongWidget) {
               bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2,
               bool unkBool3);
 
-    struct Fields {
-        bool hasMultiAssets = false;
-        bool checker = false;
-        int songCount;
-        int sfxCount;
-        int songsDownloaded = 0;
-        int sfxDownloaded = 0;
-    };
-
-    int undownloadedAssetsCount(const std::map<int, bool>& m);
+    void tryStartDownload();
 
     void activateDownloadButton();
 
@@ -33,6 +24,5 @@ class $modify(MyCustomSongWidget, CustomSongWidget) {
 
     void updateWithMultiAssets(std::string songList, std::string sfxList, int bytes);
 
-    bool checkSoundsDownloaded();
 };
 

@@ -16,12 +16,6 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         return false;
     }
 
-    this->runAction(CCSequence::create(
-        CCDelayTime::create(0.f),
-        CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::tryCheckStartLevel)),
-        nullptr
-    ));
-
     if (clickedMyButton && !m_cancelDownloadBtn->isVisible()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
@@ -30,16 +24,6 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         ));
     }
     return true;
-}
-
-int MyCustomSongWidget::undownloadedAssetsCount(const std::map<int, bool>& m) {
-    int count = 0;
-    for (const auto& kv : m) {
-        if (!kv.second) {
-            count++;
-        }
-    }
-    return count;
 }
 
 bool MyCustomSongWidget::setAllSoundsDownloaded() {
@@ -52,22 +36,14 @@ bool MyCustomSongWidget::setAllSoundsDownloaded() {
 }
 
 void MyCustomSongWidget::activateDownloadButton() {
-    if (m_downloadBtn->isVisible() && clickedMyButton) {
+    if (m_downloadBtn->isVisible() && clickedMyButton && levelDownloaded) {
         m_downloadBtn->activate();
     }
 }
 
-bool MyCustomSongWidget::checkSoundsDownloaded() {
-    log::debug("Check, hasMultiAss: {}", m_fields->hasMultiAssets);
-    if (!m_fields->hasMultiAssets) {
-        return !m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton;
-    }
-    return m_fields->songsDownloaded == m_fields->songCount && m_fields->sfxDownloaded == m_fields->sfxCount && clickedMyButton;
-}
-
 // Mozna zkusit neco s m_hasUndownloadedAssets
 void MyCustomSongWidget::tryCheckStartLevel() {
-    if (checkSoundsDownloaded()) {
+    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton && levelDownloaded) {
         log::debug("tryCheckStartLevel IF PASSED");
         if (setAllSoundsDownloaded()) {
             log::debug("setAllSD passed");
@@ -80,17 +56,6 @@ void MyCustomSongWidget::tryCheckStartLevel() {
 void MyCustomSongWidget::updateSongInfo() {
     CustomSongWidget::updateSongInfo();
     log::debug("updateSongInfo hook");
-    if (!m_fields->checker) {
-        m_fields->checker = true;
-
-        if (!m_songs.empty() || !m_sfx.empty()) {
-            m_fields->hasMultiAssets = true;
-        }
-
-        m_fields->songCount = undownloadedAssetsCount(m_songs);
-        m_fields->sfxCount = undownloadedAssetsCount(m_sfx);
-    }
-
     tryCheckStartLevel();
 }
 
@@ -99,12 +64,7 @@ void MyCustomSongWidget::downloadAssetFinished(int id, GJAssetType type) {
     CustomSongWidget::downloadAssetFinished(id, type);
     log::debug("downloadAssetFinsihed hook");
 
-    if (type == GJAssetType::Song) {
-        m_fields->songsDownloaded++;
-    } else {
-        m_fields->sfxDownloaded++;
-    }
-
+    // TODO: Fix when download is canceled, now it always restarts download (thats bad)
     activateDownloadButton();
 }
 
@@ -114,5 +74,11 @@ void MyCustomSongWidget::updateWithMultiAssets(std::string songList, std::string
     log::debug("updateWithMultiAssets hook");
 
     activateDownloadButton();
+}
+
+void MyCustomSongWidget::tryStartDownload() {
+    log::debug("tryStartDownload");
+    activateDownloadButton();
+    tryCheckStartLevel();
 }
 

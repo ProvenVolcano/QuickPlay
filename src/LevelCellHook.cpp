@@ -11,6 +11,7 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     clickedMyButton = false;
     onEnterTransPlayed = false;
     levelDownloaded = false;
+    levelStarted = false;
 
     if (level->m_levelType == GJLevelType::Editor) {
         return;

@@ -1,6 +1,8 @@
 #include <Geode/Geode.hpp>
 
 #include "LevelInfoLayerHook.hpp"
+
+#include "CustomSongWidgetHook.hpp"
 #include "LevelCellHook.hpp"
 
 using namespace geode::prelude;
@@ -19,6 +21,7 @@ bool MyLevelInfoLayer::shouldDownloadLevel() {
     if (!LevelInfoLayer::shouldDownloadLevel()) {
         log::debug("ShouldDownloadLevel hook false");
         levelDownloaded = true;
+        static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
         return false;
     }
     log::debug("ShouldDownloadLevel hook true");
@@ -57,12 +60,13 @@ void MyLevelInfoLayer::levelDownloadFinished(GJGameLevel *level) {
     LevelInfoLayer::levelDownloadFinished(level);
     log::debug("levelDFinished hook");
     levelDownloaded = true;
+    static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
     tryToStartLevel(false);
 }
 
 void MyLevelInfoLayer::tempOnPlay() {
-    if (!m_fields->levelStarted) {
-        m_fields->levelStarted = true;
+    if (!levelStarted) {
+        levelStarted = true;
         onPlay(nullptr);
     }
 }
