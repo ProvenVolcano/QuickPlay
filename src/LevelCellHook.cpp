@@ -12,9 +12,9 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     levelStarted = false;
 
     LevelCell::loadFromLevel(level);
-    log::debug("Levelcell loadFromLevel Vlakno ID: {}", std::this_thread::get_id());
+    log::debug("Levelcell loadFromLevel Daily ID: {}", level->m_dailyID.value());
 
-    if (level->m_levelType == GJLevelType::Editor) {
+    if (level->m_levelType == GJLevelType::Editor || level->m_dailyID.value() > 0) {
         return;
     }
 
@@ -31,14 +31,23 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     );
 
     if (m_compactView) {
-        button->setScale(0.345);
-        button->setPosition(CCPoint(275, 25));
-    } else {
         button->setScale(0.5);
-        button->setPosition(CCPoint(256, 45));
+        button->setPosition(CCPoint(42, -135));
+        m_button->setPositionX(-1);
+        m_button->setScale(0.625);
+        m_button->m_baseScale = 0.625;
+    } else {
+        button->setScale(0.6);
+        button->setPosition(CCPoint(34.5, -101));
+        m_button->setPosition(CCPoint(34.5, -141));
+        m_button->setScale(0.775);
+        m_button->m_baseScale = 0.775;
     }
 
-    auto main = this->getChildByID("main-layer");
-    main->addChild(button);
+    if (m_toggler) {
+        m_toggler->setPositionX(-4.5);
+    }
+
+    m_mainMenu->addChild(button);
 }
 
