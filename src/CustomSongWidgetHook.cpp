@@ -64,7 +64,6 @@ void MyCustomSongWidget::downloadAssetFinished(int id, GJAssetType type) {
     CustomSongWidget::downloadAssetFinished(id, type);
     log::debug("downloadAssetFinsihed hook");
 
-    // TODO: Fix when download is canceled, now it always restarts download (thats bad)
     activateDownloadButton();
 }
 
