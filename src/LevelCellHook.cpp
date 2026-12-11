@@ -15,10 +15,10 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         correctLevelCell = false;
     }
 
+    log::debug("loadFromLevel");
     LevelCell::loadFromLevel(level);
-    log::debug("Levelcell loadFromLevel Daily ID: {}", level->m_dailyID.value());
 
-    if (!correctLevelCell) {
+    if (!correctLevelCell || m_mainMenu->getChildByIDRecursive("recall-container-sprite") || !m_button) {
         return;
     }
 
@@ -46,18 +46,6 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         m_button->setPosition(CCPoint(38, -141));
         m_button->setScale(0.75);
         m_button->m_baseScale = 0.75;
-
-        auto down_label = getChildByIDRecursive("downloads-label");
-        down_label->setPositionX(down_label->getPositionX() - 7);
-
-        auto down_icon = getChildByIDRecursive("downloads-icon");
-        down_icon->setPositionX(down_icon->getPositionX() - 7);
-
-        auto likes_label = getChildByIDRecursive("likes-label");
-        likes_label->setPositionX(likes_label->getPositionX() - 12);
-
-        auto likes_icon= getChildByIDRecursive("likes-icon");
-        likes_icon->setPositionX(likes_icon->getPositionX() - 12);
     }
 
     if (m_toggler) {
@@ -67,11 +55,21 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     m_mainMenu->addChild(button);
 }
 
-void MyLevelCell::moveOrbs() {
+void MyLevelCell::moveInfoSprites() {
     auto orbs_label = getChildByIDRecursive("orbs-label");
     auto orbs_icon = getChildByIDRecursive("orbs-icon");
+    auto down_label = getChildByIDRecursive("downloads-label");
+    auto down_icon = getChildByIDRecursive("downloads-icon");
+    auto likes_label = getChildByIDRecursive("likes-label");
+    auto likes_icon= getChildByIDRecursive("likes-icon");
 
-    if (!orbs_icon || !orbs_label) return;
+    if (!orbs_icon || !orbs_label || !down_label || !down_icon || !likes_label || !likes_icon) return;
+
+    down_label->setPositionX(down_label->getPositionX() - 7);
+    down_icon->setPositionX(down_icon->getPositionX() - 7);
+
+    likes_label->setPositionX(likes_label->getPositionX() - 12);
+    likes_icon->setPositionX(likes_icon->getPositionX() - 12);
 
     orbs_label->setPositionX(orbs_label->getPositionX() - 23);
     orbs_icon->setPositionX(orbs_icon->getPositionX() - 21);
@@ -79,7 +77,7 @@ void MyLevelCell::moveOrbs() {
 
 void MyLevelCell::loadCustomLevelCell() {
     LevelCell::loadCustomLevelCell();
-    if (correctLevelCell && !m_compactView) {
-        moveOrbs();
+    if (correctLevelCell && !m_compactView && !m_mainMenu->getChildByIDRecursive("recall-container-sprite")) {
+        moveInfoSprites();
     }
 }

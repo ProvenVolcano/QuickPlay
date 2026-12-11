@@ -13,6 +13,6 @@ inline bool correctLevelCell = true;
 class $modify(MyLevelCell, LevelCell) {
     void loadFromLevel(GJGameLevel *level);
     void loadCustomLevelCell();
-    void moveOrbs();
+    void moveInfoSprites();
 };
 
