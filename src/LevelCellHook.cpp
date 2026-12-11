@@ -9,7 +9,6 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     clickedMyButton = false;
     onEnterTransPlayed = false;
     levelDownloaded = false;
-    levelStarted = false;
 
     LevelCell::loadFromLevel(level);
     log::debug("Levelcell loadFromLevel Daily ID: {}", level->m_dailyID.value());

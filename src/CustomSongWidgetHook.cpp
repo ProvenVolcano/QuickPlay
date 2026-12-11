@@ -82,3 +82,9 @@ void MyCustomSongWidget::tryStartDownload() {
     tryCheckStartLevel();
 }
 
+void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
+    log::debug("onCancelDownload hook");
+    clickedMyButton = false;
+    CustomSongWidget::onCancelDownload(sender);
+}
+
