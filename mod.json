@@ -13,5 +13,13 @@
 	"description": "",
 	"dependencies": {
 		"geode.node-ids": ">=v1.25.0"
+	},
+	"settings": {
+		"song-download-setting": {
+			"type": "bool",
+			"name": "Download songs and sfx",
+			"description": "Downloads all songs and sfx in a level before starting it.",
+			"default": true
+		}
 	}
 }

@@ -36,7 +36,7 @@ bool MyCustomSongWidget::setAllSoundsDownloaded() {
 }
 
 void MyCustomSongWidget::activateDownloadButton() {
-    if (m_downloadBtn->isVisible() && clickedMyButton && levelDownloaded) {
+    if (m_downloadBtn->isVisible() && clickedMyButton && levelDownloaded && Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_downloadBtn->activate();
     }
 }

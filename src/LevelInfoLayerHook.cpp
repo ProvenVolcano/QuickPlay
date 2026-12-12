@@ -21,6 +21,9 @@ bool MyLevelInfoLayer::shouldDownloadLevel() {
 void MyLevelInfoLayer::onEnterTransitionDidFinish() {
     LevelInfoLayer::onEnterTransitionDidFinish();
     log::debug("on enter transition did finish");
+    if (!Mod::get()->getSettingValue<bool>("song-download-setting")) {
+        m_fields->m_allSoundsDownloaded = true;
+    }
     tryToStartLevel(true);
 }
 
