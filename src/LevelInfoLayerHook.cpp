@@ -72,7 +72,10 @@ void MyLevelInfoLayer::levelDownloadFinished(GJGameLevel *level) {
 }
 
 void MyLevelInfoLayer::tempOnPlay() {
-    onPlay(nullptr);
+    if (!levelStarted) {
+        levelStarted = true;
+        onPlay(nullptr);
+    }
 }
 
 void MyLevelInfoLayer::onPlay(CCObject* sender) {

@@ -9,6 +9,7 @@ inline bool clickedMyButton = false;
 inline bool levelDownloaded = false;
 inline bool onEnterTransPlayed = false;
 inline bool correctLevelCell = true;
+inline bool levelStarted = false;
 
 class $modify(MyLevelCell, LevelCell) {
     void loadFromLevel(GJGameLevel *level);
