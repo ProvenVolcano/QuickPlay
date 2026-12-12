@@ -20,6 +20,12 @@
 			"name": "Download songs and sfx",
 			"description": "Downloads all songs and sfx in a level before starting it.",
 			"default": true
+		},
+		"comments-setting": {
+			"type": "bool",
+			"name": "Open comments",
+			"description": "Opens comments if the level or songs aren't downloaded.",
+			"default": true
 		}
 	}
 }

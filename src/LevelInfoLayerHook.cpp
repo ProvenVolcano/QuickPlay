@@ -24,7 +24,21 @@ void MyLevelInfoLayer::onEnterTransitionDidFinish() {
     if (!Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_fields->m_allSoundsDownloaded = true;
     }
+    if (Mod::get()->getSettingValue<bool>("comments-setting") && (!m_fields->m_allSoundsDownloaded || !levelDownloaded) && clickedMyButton) {
+        this->runAction(CCSequence::create(
+           CCDelayTime::create(0.f),
+           CCCallFunc::create(this, callfunc_selector(MyLevelInfoLayer::openComments)),
+           nullptr
+        ));
+    }
+
     tryToStartLevel(true);
+}
+
+void MyLevelInfoLayer::openComments() {
+    auto rightMenu = getChildByID("right-side-menu");
+    auto infoButton = rightMenu->getChildByID("info-button");
+    cast::typeinfo_cast<CCMenuItemSpriteExtra*>(infoButton)->activate();
 }
 
 void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {

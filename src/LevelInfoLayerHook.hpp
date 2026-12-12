@@ -23,4 +23,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
     void onPlay(CCObject* sender);
 
     void tempOnPlay();
+
+    void openComments();
 };
