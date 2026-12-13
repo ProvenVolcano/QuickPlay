@@ -6,11 +6,7 @@ using namespace geode::prelude;
 
 void MyLevelCell::loadFromLevel(GJGameLevel *level) {
 
-    clickedMyButton = false;
-    onEnterTransPlayed = false;
-    levelDownloaded = false;
     correctLevelCell = true;
-    levelStarted = false;
 
     if (level->m_levelType == GJLevelType::Editor || level->m_dailyID.value() > 0) {
         correctLevelCell = false;

@@ -8,13 +8,13 @@
 using namespace geode::prelude;
 
 bool MyLevelInfoLayer::shouldDownloadLevel() {
+    m_fields.self();
+
     if (!LevelInfoLayer::shouldDownloadLevel()) {
-        log::debug("ShouldDownloadLevel hook false");
         levelDownloaded = true;
         static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
         return false;
     }
-    log::debug("ShouldDownloadLevel hook true");
     return true;
 }
 
@@ -65,7 +65,6 @@ void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {
 // Spusti se po nacteni levelu ktery byl smazan (get it tlacitko je visible)
 void MyLevelInfoLayer::levelDownloadFinished(GJGameLevel *level) {
     LevelInfoLayer::levelDownloadFinished(level);
-    log::debug("levelDFinished hook");
     levelDownloaded = true;
     static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
     tryToStartLevel(false);

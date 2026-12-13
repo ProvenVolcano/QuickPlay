@@ -3,12 +3,22 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 
+#include "LevelCellHook.hpp"
+
 using namespace geode::prelude;
 
 class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
     struct Fields {
         bool m_allSoundsDownloaded = false;
+
+        ~Fields() {
+            log::debug("LevelInfoLayer DESTRUCT");
+            clickedMyButton = false;
+            onEnterTransPlayed = false;
+            levelDownloaded = false;
+            levelStarted = false;
+        }
     };
 
     bool shouldDownloadLevel();
