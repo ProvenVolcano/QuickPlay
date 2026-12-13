@@ -21,25 +21,25 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
 
     auto playButtonSprite = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
 
-    auto button = Button::createWithNode(
+    m_fields->myButton = Button::createWithNode(
         playButtonSprite,
         [this](Button *sender) {
-            // onClick = the square Get it/View button
             log::debug("! Next level Button clicked !");
             clickedMyButton = true;
-            onClick(sender);
+            // onClick doesn't work in level cells in own lists
+            cast::typeinfo_cast<CCMenuItemSpriteExtra*>(m_mainMenu->getChildByID("view-button"))->activate();
         }
     );
 
     if (m_compactView) {
-        button->setScale(0.5);
-        button->setPosition(CCPoint(42, -135));
+        m_fields->myButton->setScale(0.5);
+        m_fields->myButton->setPosition(CCPoint(42, -135));
         m_button->setPositionX(-1);
         m_button->setScale(0.625);
         m_button->m_baseScale = 0.625;
     } else {
-        button->setScale(0.6);
-        button->setPosition(CCPoint(38, -101));
+        m_fields->myButton->setScale(0.6);
+        m_fields->myButton->setPosition(CCPoint(38, -101));
         m_button->setPosition(CCPoint(38, -141));
         m_button->setScale(0.75);
         m_button->m_baseScale = 0.75;
@@ -54,7 +54,7 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         }
     }
 
-    m_mainMenu->addChild(button);
+    m_mainMenu->addChild(m_fields->myButton);
 }
 
 void MyLevelCell::moveInfoSprites() {
@@ -81,5 +81,15 @@ void MyLevelCell::loadCustomLevelCell() {
     LevelCell::loadCustomLevelCell();
     if (correctLevelCell && !m_compactView && !m_mainMenu->getChildByIDRecursive("recall-container-sprite")) {
         moveInfoSprites();
+    }
+}
+
+void MyLevelCell::updateCellMode(int mode) {
+    LevelCell::updateCellMode(mode);
+    log::debug("updateCellMode: {}", mode);
+    if ((mode == 1 || mode == 2) && m_fields->myButton && m_fields->myButton->isVisible()) {
+        m_fields->myButton->setVisible(false);
+    } else if (mode == 0 && m_fields->myButton && !m_fields->myButton->isVisible()) {
+        m_fields->myButton->setVisible(true);
     }
 }

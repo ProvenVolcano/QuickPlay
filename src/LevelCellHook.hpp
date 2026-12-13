@@ -13,8 +13,13 @@ inline bool levelStarted = false;
 inline bool openedComments = false;
 
 class $modify(MyLevelCell, LevelCell) {
+    struct Fields {
+        Button* myButton;
+    };
+
     void loadFromLevel(GJGameLevel *level);
     void loadCustomLevelCell();
     void moveInfoSprites();
+    void updateCellMode(int mode);
 };
 
