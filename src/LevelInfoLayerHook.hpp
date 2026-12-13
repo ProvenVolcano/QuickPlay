@@ -18,6 +18,7 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
             onEnterTransPlayed = false;
             levelDownloaded = false;
             levelStarted = false;
+            openedComments = false;
         }
     };
 
@@ -35,4 +36,8 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
     void tempOnPlay();
 
     void openComments();
+
+    void closeComments();
+
+    void levelDownloadFailed(int response);
 };

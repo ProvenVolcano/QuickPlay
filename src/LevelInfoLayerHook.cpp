@@ -36,9 +36,27 @@ void MyLevelInfoLayer::onEnterTransitionDidFinish() {
 }
 
 void MyLevelInfoLayer::openComments() {
-    auto rightMenu = getChildByID("right-side-menu");
-    auto infoButton = rightMenu->getChildByID("info-button");
-    cast::typeinfo_cast<CCMenuItemSpriteExtra*>(infoButton)->activate();
+    onInfo(nullptr);
+    openedComments = true;
+}
+
+void MyLevelInfoLayer::levelDownloadFailed(int response) {
+    LevelInfoLayer::levelDownloadFailed(response);
+    if (clickedMyButton) {
+        this->runAction(CCSequence::create(
+            CCDelayTime::create(0.1f),
+            CCCallFunc::create(this, callfunc_selector(MyLevelInfoLayer::closeComments)),
+            nullptr
+        ));
+    }
+}
+
+void MyLevelInfoLayer::closeComments() {
+    auto infoLayer = getParent()->getChildByID("InfoLayer");
+    if (infoLayer && openedComments) {
+        cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
+        openedComments = false;
+    }
 }
 
 void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {

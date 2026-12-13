@@ -87,3 +87,24 @@ void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
     CustomSongWidget::onCancelDownload(sender);
 }
 
+void MyCustomSongWidget::updateError(GJSongError errorType) {
+    log::debug("musicActionFailed hook");
+    CustomSongWidget::updateError(errorType);
+
+    if (clickedMyButton) {
+        this->runAction(CCSequence::create(
+            CCDelayTime::create(0.f),
+            CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::closeComments)),
+            nullptr
+        ));
+    }
+}
+
+void MyCustomSongWidget::closeComments() {
+    auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
+    if (infoLayer && openedComments) {
+        cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
+        openedComments = false;
+    }
+}
+

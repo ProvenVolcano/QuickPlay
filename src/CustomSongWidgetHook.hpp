@@ -25,5 +25,9 @@ class $modify(MyCustomSongWidget, CustomSongWidget) {
     void updateWithMultiAssets(std::string songList, std::string sfxList, int bytes);
 
     void onCancelDownload(CCObject* sender);
+
+    void updateError(GJSongError errorType);
+
+    void closeComments();
 };
 
