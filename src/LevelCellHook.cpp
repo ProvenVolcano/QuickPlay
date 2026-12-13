@@ -46,7 +46,12 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     }
 
     if (m_toggler) {
-        m_toggler->setPositionX(-4.5);
+        if (m_compactView) {
+            m_toggler->setPositionX(-30.5);
+            m_toggler->setScale(0.8);
+        } else {
+            m_toggler->setPositionX(-2);
+        }
     }
 
     m_mainMenu->addChild(button);
