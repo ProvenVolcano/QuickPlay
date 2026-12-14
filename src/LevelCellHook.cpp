@@ -26,8 +26,13 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         [this](Button *sender) {
             log::debug("! Next level Button clicked !");
             clickedMyButton = true;
-            // onClick doesn't work in level cells in own lists
-            cast::typeinfo_cast<CCMenuItemSpriteExtra*>(m_mainMenu->getChildByID("view-button"))->activate();
+            // onClick doesn't work when myButton is in Fields.
+            auto viewButton = m_mainMenu->getChildByID("view-button");
+            if (viewButton) {
+                cast::typeinfo_cast<CCMenuItemSpriteExtra*>(viewButton)->activate();
+            } else {
+                cast::typeinfo_cast<CCMenuItemSpriteExtra*>(m_mainMenu->getChildByIndex(0))->activate();
+            }
         }
     );
 
