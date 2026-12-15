@@ -11,7 +11,7 @@ bool MyLevelInfoLayer::shouldDownloadLevel() {
     m_fields.self();
 
     if (!LevelInfoLayer::shouldDownloadLevel()) {
-        levelDownloaded = true;
+        levelDownloaded() = true;
         static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
         return false;
     }
@@ -24,7 +24,7 @@ void MyLevelInfoLayer::onEnterTransitionDidFinish() {
     if (!Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_fields->m_allSoundsDownloaded = true;
     }
-    if (Mod::get()->getSettingValue<bool>("comments-setting") && (!m_fields->m_allSoundsDownloaded || !levelDownloaded) && clickedMyButton) {
+    if (Mod::get()->getSettingValue<bool>("comments-setting") && (!m_fields->m_allSoundsDownloaded || !levelDownloaded()) && clickedMyButton()) {
         this->runAction(CCSequence::create(
            CCDelayTime::create(0.f),
            CCCallFunc::create(this, callfunc_selector(MyLevelInfoLayer::openComments)),
@@ -37,12 +37,12 @@ void MyLevelInfoLayer::onEnterTransitionDidFinish() {
 
 void MyLevelInfoLayer::openComments() {
     onInfo(nullptr);
-    openedComments = true;
+    openedComments() = true;
 }
 
 void MyLevelInfoLayer::levelDownloadFailed(int response) {
     LevelInfoLayer::levelDownloadFailed(response);
-    if (clickedMyButton) {
+    if (clickedMyButton()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.1f),
             CCCallFunc::create(this, callfunc_selector(MyLevelInfoLayer::closeComments)),
@@ -53,19 +53,19 @@ void MyLevelInfoLayer::levelDownloadFailed(int response) {
 
 void MyLevelInfoLayer::closeComments() {
     auto infoLayer = getParent()->getChildByID("InfoLayer");
-    if (infoLayer && openedComments) {
+    if (infoLayer && openedComments()) {
         cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
-        openedComments = false;
+        openedComments() = false;
     }
 }
 
 void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {
-    log::debug("tryToStartLevel, allSW: {}, lvlD: {}, clickMB: {}, onEnterTransP: {}, fromEnterTrans: {}",
-           m_fields->m_allSoundsDownloaded, levelDownloaded, clickedMyButton, onEnterTransPlayed, fromOnEnterTransition);
+    //log::debug("tryToStartLevel, allSW: {}, lvlD: {}, clickMB: {}, onEnterTransP: {}, fromEnterTrans: {}",
+    //       m_fields->m_allSoundsDownloaded, levelDownloaded(), clickedMyButton, onEnterTransPlayed(), fromOnEnterTransition);
 
-    if (m_fields->m_allSoundsDownloaded && levelDownloaded && clickedMyButton && !(onEnterTransPlayed && fromOnEnterTransition)) {
+    if (m_fields->m_allSoundsDownloaded && levelDownloaded() && clickedMyButton() && !(onEnterTransPlayed() && fromOnEnterTransition)) {
         if (fromOnEnterTransition) {
-            onEnterTransPlayed = true;
+            onEnterTransPlayed() = true;
         }
 
         this->runAction(CCSequence::create(
@@ -76,27 +76,27 @@ void MyLevelInfoLayer::tryToStartLevel(bool fromOnEnterTransition) {
     }
 
     if (fromOnEnterTransition) {
-        onEnterTransPlayed = true;
+        onEnterTransPlayed() = true;
     }
 }
 
 // Spusti se po nacteni levelu ktery byl smazan (get it tlacitko je visible)
 void MyLevelInfoLayer::levelDownloadFinished(GJGameLevel *level) {
     LevelInfoLayer::levelDownloadFinished(level);
-    levelDownloaded = true;
+    levelDownloaded() = true;
     static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
     tryToStartLevel(false);
 }
 
 void MyLevelInfoLayer::tempOnPlay() {
-    if (!levelStarted) {
-        levelStarted = true;
+    if (!levelStarted()) {
+        levelStarted() = true;
         onPlay(nullptr);
     }
 }
 
 void MyLevelInfoLayer::onPlay(CCObject* sender) {
     log::debug("onPLay hook");
-    clickedMyButton = false;
+    clickedMyButton() = false;
     LevelInfoLayer::onPlay(sender);
 }

@@ -5,12 +5,35 @@
 
 using namespace geode::prelude;
 
-inline bool clickedMyButton = false;
-inline bool levelDownloaded = false;
-inline bool onEnterTransPlayed = false;
-inline bool correctLevelCell = true;
-inline bool levelStarted = false;
-inline bool openedComments = false;
+inline bool& clickedMyButton() {
+    static bool val{false};
+    return val;
+}
+
+inline bool& levelDownloaded() {
+    static bool val{false};
+    return val;
+}
+
+inline bool& onEnterTransPlayed() {
+    static bool val{false};
+    return val;
+}
+
+inline bool& correctLevelCell() {
+    static bool val{true};
+    return val;
+}
+
+inline bool& levelStarted() {
+    static bool val{false};
+    return val;
+}
+
+inline bool& openedComments() {
+    static bool val{false};
+    return val;
+}
 
 class $modify(MyLevelCell, LevelCell) {
     struct Fields {

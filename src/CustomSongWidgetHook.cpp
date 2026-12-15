@@ -16,7 +16,7 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
         return false;
     }
 
-    if (clickedMyButton && !m_cancelDownloadBtn->isVisible()) {
+    if (clickedMyButton() && !m_cancelDownloadBtn->isVisible()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
             CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::activateDownloadButton)),
@@ -36,14 +36,14 @@ bool MyCustomSongWidget::setAllSoundsDownloaded() {
 }
 
 void MyCustomSongWidget::activateDownloadButton() {
-    if (m_downloadBtn->isVisible() && clickedMyButton && levelDownloaded && Mod::get()->getSettingValue<bool>("song-download-setting")) {
+    if (m_downloadBtn->isVisible() && clickedMyButton() && levelDownloaded() && Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_downloadBtn->activate();
     }
 }
 
 // Mozna zkusit neco s m_hasUndownloadedAssets
 void MyCustomSongWidget::tryCheckStartLevel() {
-    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton && levelDownloaded) {
+    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton() && levelDownloaded()) {
         log::debug("tryCheckStartLevel IF PASSED");
         if (setAllSoundsDownloaded()) {
             log::debug("setAllSD passed");
@@ -83,7 +83,7 @@ void MyCustomSongWidget::tryStartDownload() {
 
 void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
     log::debug("onCancelDownload hook");
-    clickedMyButton = false;
+    clickedMyButton() = false;
     CustomSongWidget::onCancelDownload(sender);
 }
 
@@ -91,7 +91,7 @@ void MyCustomSongWidget::updateError(GJSongError errorType) {
     log::debug("musicActionFailed hook");
     CustomSongWidget::updateError(errorType);
 
-    if (clickedMyButton) {
+    if (clickedMyButton()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
             CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::closeComments)),
@@ -102,9 +102,9 @@ void MyCustomSongWidget::updateError(GJSongError errorType) {
 
 void MyCustomSongWidget::closeComments() {
     auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
-    if (infoLayer && openedComments) {
+    if (infoLayer && openedComments()) {
         cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
-        openedComments = false;
+        openedComments() = false;
     }
 }
 

@@ -14,11 +14,11 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
         ~Fields() {
             log::debug("LevelInfoLayer DESTRUCT");
-            clickedMyButton = false;
-            onEnterTransPlayed = false;
-            levelDownloaded = false;
-            levelStarted = false;
-            openedComments = false;
+            clickedMyButton() = false;
+            onEnterTransPlayed() = false;
+            levelDownloaded() = false;
+            levelStarted() = false;
+            openedComments() = false;
         }
     };
 
@@ -39,5 +39,5 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
     void closeComments();
 
-    void levelDownloadFailed(int response);
+    void levelDownloadFailed(int response) override;
 };
