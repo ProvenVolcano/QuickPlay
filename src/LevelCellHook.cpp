@@ -34,26 +34,29 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         }
     );
 
+    auto defButtonPosition = m_button->getPosition();
+
     if (m_compactView) {
-        m_fields->myButton->setScale(0.5);
-        m_fields->myButton->setPosition(CCPoint(42, -135));
-        m_button->setPositionX(-1);
-        m_button->setScale(0.625);
-        m_button->m_baseScale = 0.625;
+        m_fields->myButton->setScale(0.5f);
+        m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 0)); // 42, -135
+        m_button->setPositionX(defButtonPosition.x - 35.5f); // x: -1
+        m_button->setScale(0.625f);
+        m_button->m_baseScale = 0.625f;
     } else {
-        m_fields->myButton->setScale(0.6);
-        m_fields->myButton->setPosition(CCPoint(38, -101));
-        m_button->setPosition(CCPoint(38, -141));
-        m_button->setScale(0.75);
-        m_button->m_baseScale = 0.75;
+        m_fields->myButton->setScale(0.6f);
+        m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 14)); // 38, -101
+        m_button->setPosition(defButtonPosition + CCPoint(8.5f, -26)); // 38, -141
+        m_button->setScale(0.75f);
+        m_button->m_baseScale = 0.75f;
     }
 
     if (m_toggler) {
+        float togglerX = m_toggler->getPositionX();
         if (m_compactView) {
-            m_toggler->setPositionX(-30.5);
-            m_toggler->setScale(0.8);
+            m_toggler->setPositionX(togglerX - 23); // -30.5
+            m_toggler->setScale(0.8f);
         } else {
-            m_toggler->setPositionX(-2);
+            m_toggler->setPositionX(togglerX + 22.5f); // x: 2
         }
     }
 
