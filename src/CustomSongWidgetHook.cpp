@@ -7,12 +7,12 @@
 using namespace geode::prelude;
 
 bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *songDelegate, bool showSongSelect, bool showPlayMusic,
-          bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2,
-          bool unkBool3) {
+          bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2, bool unkBool3) {
 
     log::debug("csw init hook");
     if (!CustomSongWidget::init(songInfo, songDelegate, showSongSelect, showPlayMusic, showDownload, isRobtopSong,
-                                unkBool, isMusicLibrary, unk, unkBool2, unkBool3)) {
+            unkBool, isMusicLibrary, unk, unkBool2, unkBool3)) {
+
         return false;
     }
 
@@ -41,7 +41,6 @@ void MyCustomSongWidget::activateDownloadButton() {
     }
 }
 
-// Mozna zkusit neco s m_hasUndownloadedAssets
 void MyCustomSongWidget::tryCheckStartLevel() {
     if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton() && levelDownloaded()) {
         log::debug("tryCheckStartLevel IF PASSED");
@@ -52,14 +51,12 @@ void MyCustomSongWidget::tryCheckStartLevel() {
     }
 }
 
-// Tady se zjisti jestli ma vic songu
 void MyCustomSongWidget::updateSongInfo() {
     CustomSongWidget::updateSongInfo();
     log::debug("updateSongInfo hook");
     tryCheckStartLevel();
 }
 
-// these 2 methods fix multiple song and sfx ui downloading
 void MyCustomSongWidget::downloadAssetFinished(int id, GJAssetType type) {
     CustomSongWidget::downloadAssetFinished(id, type);
     log::debug("downloadAssetFinsihed hook");
@@ -67,7 +64,6 @@ void MyCustomSongWidget::downloadAssetFinished(int id, GJAssetType type) {
     activateDownloadButton();
 }
 
-// spousti updatesonginfo, kdyz ma level vic soundu
 void MyCustomSongWidget::updateWithMultiAssets(std::string songList, std::string sfxList, int bytes) {
     CustomSongWidget::updateWithMultiAssets(songList, sfxList, bytes);
     log::debug("updateWithMultiAssets hook");
@@ -91,6 +87,18 @@ void MyCustomSongWidget::updateError(GJSongError errorType) {
     log::debug("musicActionFailed hook");
     CustomSongWidget::updateError(errorType);
 
+    closeCommentsWrapper();
+}
+
+void MyCustomSongWidget::closeComments() {
+    auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
+    if (infoLayer && openedComments()) {
+        cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
+        openedComments() = false;
+    }
+}
+
+void MyCustomSongWidget::closeCommentsWrapper() {
     if (clickedMyButton()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
@@ -100,11 +108,16 @@ void MyCustomSongWidget::updateError(GJSongError errorType) {
     }
 }
 
-void MyCustomSongWidget::closeComments() {
-    auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
-    if (infoLayer && openedComments()) {
-        cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
-        openedComments() = false;
-    }
+void MyCustomSongWidget::downloadSongFailed(int id, GJSongError errorType) {
+    log::debug("downSongFailed");
+    CustomSongWidget::downloadSongFailed(id, errorType);
+    closeCommentsWrapper();
+}
+
+
+void MyCustomSongWidget::downloadSFXFailed(int id, GJSongError errorType) {
+    log::debug("downSFXFailed");
+    CustomSongWidget::downloadSFXFailed(id, errorType);
+    closeCommentsWrapper();
 }
 

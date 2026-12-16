@@ -29,5 +29,11 @@ class $modify(MyCustomSongWidget, CustomSongWidget) {
     void updateError(GJSongError errorType);
 
     void closeComments();
+
+    void closeCommentsWrapper();
+
+    void downloadSongFailed(int id, GJSongError errorType) override;
+
+    void downloadSFXFailed(int id, GJSongError errorType) override;
 };
 
