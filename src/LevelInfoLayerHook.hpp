@@ -11,24 +11,20 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
     struct Fields {
         bool m_allSoundsDownloaded = false;
+        bool levelStarted = false;
 
         ~Fields() {
             log::debug("LevelInfoLayer DESTRUCT");
-            clickedMyButton() = false;
-            onEnterTransPlayed() = false;
-            levelDownloaded() = false;
-            levelStarted() = false;
-            openedComments() = false;
+            getClickedMyButton() = false;
+            getLevelDownloaded() = false;
+            getOpenedComments() = false;
         }
     };
 
     bool shouldDownloadLevel();
 
-    void onEnterTransitionDidFinish() override;
+    void tryToStartLevel();
 
-    void tryToStartLevel(bool fromOnEnterTransition);
-
-    // Spusti se po nacteni levelu ktery byl smazan (get it tlacitko je visible)
     void levelDownloadFinished(GJGameLevel *level) override;
 
     void onPlay(CCObject* sender);
@@ -40,4 +36,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
     void closeComments();
 
     void levelDownloadFailed(int response) override;
+
+    void tryOpenComments();
 };

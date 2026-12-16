@@ -6,16 +6,14 @@ using namespace geode::prelude;
 
 void MyLevelCell::loadFromLevel(GJGameLevel *level) {
 
-    correctLevelCell() = true;
-
     if (level->m_levelType == GJLevelType::Editor || level->m_dailyID.value() > 0) {
-        correctLevelCell() = false;
+        m_fields->correctLevelCell = false;
     }
 
     log::debug("loadFromLevel");
     LevelCell::loadFromLevel(level);
 
-    if (!correctLevelCell() || m_mainMenu->getChildByIDRecursive("recall-container-sprite") || !m_button) {
+    if (!m_fields->correctLevelCell || m_mainMenu->getChildByIDRecursive("recall-container-sprite") || !m_button) {
         return;
     }
 
@@ -25,8 +23,8 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         playButtonSprite,
         [this](Button *sender) {
             log::debug("! Next level Button clicked !");
-            clickedMyButton() = true;
-            // onClick doesn't work when myButton is in Fields.
+            getClickedMyButton() = true;
+
             auto viewButton = m_mainMenu->getChildByID("view-button");
             if (viewButton) {
                 cast::typeinfo_cast<CCMenuItemSpriteExtra*>(viewButton)->activate();
@@ -84,7 +82,7 @@ void MyLevelCell::moveInfoSprites() {
 
 void MyLevelCell::loadCustomLevelCell() {
     LevelCell::loadCustomLevelCell();
-    if (correctLevelCell() && !m_compactView && !m_mainMenu->getChildByIDRecursive("recall-container-sprite")) {
+    if (m_fields->correctLevelCell && !m_compactView && !m_mainMenu->getChildByIDRecursive("recall-container-sprite")) {
         moveInfoSprites();
     }
 }

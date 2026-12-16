@@ -15,14 +15,6 @@ bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *song
 
         return false;
     }
-
-    if (clickedMyButton() && !m_cancelDownloadBtn->isVisible()) {
-        this->runAction(CCSequence::create(
-            CCDelayTime::create(0.f),
-            CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::activateDownloadButton)),
-            nullptr
-        ));
-    }
     return true;
 }
 
@@ -36,17 +28,17 @@ bool MyCustomSongWidget::setAllSoundsDownloaded() {
 }
 
 void MyCustomSongWidget::activateDownloadButton() {
-    if (m_downloadBtn->isVisible() && clickedMyButton() && levelDownloaded() && Mod::get()->getSettingValue<bool>("song-download-setting")) {
+    if (m_downloadBtn->isVisible() && getClickedMyButton() && getLevelDownloaded() && Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_downloadBtn->activate();
     }
 }
 
 void MyCustomSongWidget::tryCheckStartLevel() {
-    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && clickedMyButton() && levelDownloaded()) {
+    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && getClickedMyButton() && getLevelDownloaded()) {
         log::debug("tryCheckStartLevel IF PASSED");
         if (setAllSoundsDownloaded()) {
             log::debug("setAllSD passed");
-            static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()))->tryToStartLevel(false);
+            static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()))->tryToStartLevel();
         }
     }
 }
@@ -79,7 +71,7 @@ void MyCustomSongWidget::tryStartDownload() {
 
 void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
     log::debug("onCancelDownload hook");
-    clickedMyButton() = false;
+    getClickedMyButton() = false;
     CustomSongWidget::onCancelDownload(sender);
 }
 
@@ -92,14 +84,14 @@ void MyCustomSongWidget::updateError(GJSongError errorType) {
 
 void MyCustomSongWidget::closeComments() {
     auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
-    if (infoLayer && openedComments()) {
+    if (infoLayer && getOpenedComments()) {
         cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
-        openedComments() = false;
+        getOpenedComments() = false;
     }
 }
 
 void MyCustomSongWidget::closeCommentsWrapper() {
-    if (clickedMyButton()) {
+    if (getClickedMyButton()) {
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
             CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::closeComments)),

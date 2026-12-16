@@ -5,32 +5,17 @@
 
 using namespace geode::prelude;
 
-inline bool& clickedMyButton() {
+inline bool& getClickedMyButton() {
     static bool val{false};
     return val;
 }
 
-inline bool& levelDownloaded() {
+inline bool& getLevelDownloaded() {
     static bool val{false};
     return val;
 }
 
-inline bool& onEnterTransPlayed() {
-    static bool val{false};
-    return val;
-}
-
-inline bool& correctLevelCell() {
-    static bool val{true};
-    return val;
-}
-
-inline bool& levelStarted() {
-    static bool val{false};
-    return val;
-}
-
-inline bool& openedComments() {
+inline bool& getOpenedComments() {
     static bool val{false};
     return val;
 }
@@ -38,6 +23,7 @@ inline bool& openedComments() {
 class $modify(MyLevelCell, LevelCell) {
     struct Fields {
         Button* myButton;
+        bool correctLevelCell = true;
     };
 
     void loadFromLevel(GJGameLevel *level);
