@@ -17,12 +17,12 @@ bool MyLevelInfoLayer::shouldDownloadLevel() {
 
     if (!result) {
         getLevelDownloaded() = true;
-        static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
+        if (!m_fields->m_allSoundsDownloaded) {
+            static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
+        }
         tryToStartLevel();
-        tryOpenComments();
         return false;
     }
-    tryOpenComments();
     return true;
 }
 
@@ -39,6 +39,11 @@ void MyLevelInfoLayer::tryOpenComments() {
 void MyLevelInfoLayer::openComments() {
     onInfo(nullptr);
     getOpenedComments() = true;
+}
+
+void MyLevelInfoLayer::onEnterTransitionDidFinish() {
+    LevelInfoLayer::onEnterTransitionDidFinish();
+    tryOpenComments();
 }
 
 void MyLevelInfoLayer::levelDownloadFailed(int response) {

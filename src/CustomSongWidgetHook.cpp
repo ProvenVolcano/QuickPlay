@@ -6,21 +6,9 @@
 
 using namespace geode::prelude;
 
-bool MyCustomSongWidget::init(SongInfoObject *songInfo, CustomSongDelegate *songDelegate, bool showSongSelect, bool showPlayMusic,
-          bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2, bool unkBool3) {
-
-    log::debug("csw init hook");
-    if (!CustomSongWidget::init(songInfo, songDelegate, showSongSelect, showPlayMusic, showDownload, isRobtopSong,
-            unkBool, isMusicLibrary, unk, unkBool2, unkBool3)) {
-
-        return false;
-    }
-    return true;
-}
-
 bool MyCustomSongWidget::setAllSoundsDownloaded() {
-    auto temp = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()));
-    if (temp != nullptr) {
+    auto temp = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()));
+    if (temp) {
         temp->m_fields->m_allSoundsDownloaded = true;
         return true;
     }
@@ -34,43 +22,34 @@ void MyCustomSongWidget::activateDownloadButton() {
 }
 
 void MyCustomSongWidget::tryCheckStartLevel() {
-    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() && getClickedMyButton() && getLevelDownloaded()) {
-        log::debug("tryCheckStartLevel IF PASSED");
-        if (setAllSoundsDownloaded()) {
-            log::debug("setAllSD passed");
-            static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(this->getParent()))->tryToStartLevel();
-        }
+    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() &&
+        getClickedMyButton() && getLevelDownloaded() && setAllSoundsDownloaded()) {
+
+        static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()))->tryToStartLevel();
     }
 }
 
 void MyCustomSongWidget::updateSongInfo() {
     CustomSongWidget::updateSongInfo();
-    log::debug("updateSongInfo hook");
     tryCheckStartLevel();
 }
 
 void MyCustomSongWidget::downloadAssetFinished(int id, GJAssetType type) {
     CustomSongWidget::downloadAssetFinished(id, type);
-    log::debug("downloadAssetFinsihed hook");
-
     activateDownloadButton();
 }
 
 void MyCustomSongWidget::updateWithMultiAssets(std::string songList, std::string sfxList, int bytes) {
     CustomSongWidget::updateWithMultiAssets(songList, sfxList, bytes);
-    log::debug("updateWithMultiAssets hook");
-
     activateDownloadButton();
 }
 
 void MyCustomSongWidget::tryStartDownload() {
-    log::debug("tryStartDownload");
     activateDownloadButton();
     tryCheckStartLevel();
 }
 
 void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
-    log::debug("onCancelDownload hook");
     getClickedMyButton() = false;
     CustomSongWidget::onCancelDownload(sender);
 }

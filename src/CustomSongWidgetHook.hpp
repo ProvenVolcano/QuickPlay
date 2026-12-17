@@ -6,10 +6,6 @@
 using namespace geode::prelude;
 
 class $modify(MyCustomSongWidget, CustomSongWidget) {
-    bool init(SongInfoObject *songInfo, CustomSongDelegate *songDelegate, bool showSongSelect, bool showPlayMusic,
-              bool showDownload, bool isRobtopSong, bool unkBool, bool isMusicLibrary, int unk, bool unkBool2,
-              bool unkBool3);
-
     void tryStartDownload();
 
     void activateDownloadButton();

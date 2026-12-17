@@ -38,4 +38,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
     void levelDownloadFailed(int response) override;
 
     void tryOpenComments();
+
+    void onEnterTransitionDidFinish() override;
 };
