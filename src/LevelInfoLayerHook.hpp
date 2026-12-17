@@ -14,7 +14,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
         bool levelStarted = false;
 
         ~Fields() {
-            log::debug("LevelInfoLayer DESTRUCT");
             getClickedMyButton() = false;
             getLevelDownloaded() = false;
             getOpenedComments() = false;

@@ -24,8 +24,9 @@ void MyCustomSongWidget::activateDownloadButton() {
 void MyCustomSongWidget::tryCheckStartLevel() {
     if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() &&
         getClickedMyButton() && getLevelDownloaded() && setAllSoundsDownloaded()) {
-
-        static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()))->tryToStartLevel();
+        if (auto myLvlInfoLayer = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()))) {
+            myLvlInfoLayer->tryToStartLevel();
+        }
     }
 }
 
@@ -55,17 +56,17 @@ void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
 }
 
 void MyCustomSongWidget::updateError(GJSongError errorType) {
-    log::debug("musicActionFailed hook");
     CustomSongWidget::updateError(errorType);
-
     closeCommentsWrapper();
 }
 
 void MyCustomSongWidget::closeComments() {
     auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
     if (infoLayer && getOpenedComments()) {
-        cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
-        getOpenedComments() = false;
+        if (auto infoLayerCast = cast::typeinfo_cast<InfoLayer*>(infoLayer)) {
+            infoLayerCast->onClose(nullptr);
+            getOpenedComments() = false;
+        }
     }
 }
 
@@ -80,14 +81,12 @@ void MyCustomSongWidget::closeCommentsWrapper() {
 }
 
 void MyCustomSongWidget::downloadSongFailed(int id, GJSongError errorType) {
-    log::debug("downSongFailed");
     CustomSongWidget::downloadSongFailed(id, errorType);
     closeCommentsWrapper();
 }
 
 
 void MyCustomSongWidget::downloadSFXFailed(int id, GJSongError errorType) {
-    log::debug("downSFXFailed");
     CustomSongWidget::downloadSFXFailed(id, errorType);
     closeCommentsWrapper();
 }

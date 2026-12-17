@@ -9,7 +9,7 @@ using namespace geode::prelude;
 
 bool MyLevelInfoLayer::shouldDownloadLevel() {
     m_fields.self();
-    bool result = LevelInfoLayer::shouldDownloadLevel();
+    const bool result = LevelInfoLayer::shouldDownloadLevel();
 
     if (!Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_fields->m_allSoundsDownloaded = true;
@@ -18,7 +18,9 @@ bool MyLevelInfoLayer::shouldDownloadLevel() {
     if (!result) {
         getLevelDownloaded() = true;
         if (!m_fields->m_allSoundsDownloaded) {
-            static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
+            if (auto myCustomSW = static_cast<MyCustomSongWidget*>(m_songWidget)) {
+                myCustomSW->tryStartDownload();
+            }
         }
         tryToStartLevel();
         return false;
@@ -60,8 +62,10 @@ void MyLevelInfoLayer::levelDownloadFailed(int response) {
 void MyLevelInfoLayer::closeComments() {
     auto infoLayer = getParent()->getChildByID("InfoLayer");
     if (infoLayer && getOpenedComments()) {
-        cast::typeinfo_cast<InfoLayer*>(infoLayer)->onClose(nullptr);
-        getOpenedComments() = false;
+        if (auto infoLayerCast = cast::typeinfo_cast<InfoLayer*>(infoLayer)) {
+            infoLayerCast->onClose(nullptr);
+            getOpenedComments() = false;
+        }
     }
 }
 
@@ -78,7 +82,9 @@ void MyLevelInfoLayer::tryToStartLevel() {
 void MyLevelInfoLayer::levelDownloadFinished(GJGameLevel *level) {
     LevelInfoLayer::levelDownloadFinished(level);
     getLevelDownloaded() = true;
-    static_cast<MyCustomSongWidget*>(m_songWidget)->tryStartDownload();
+    if (auto myCustomSW = static_cast<MyCustomSongWidget*>(m_songWidget)) {
+        myCustomSW->tryStartDownload();
+    }
     tryToStartLevel();
 }
 
@@ -90,7 +96,6 @@ void MyLevelInfoLayer::tempOnPlay() {
 }
 
 void MyLevelInfoLayer::onPlay(CCObject* sender) {
-    log::debug("onPLay hook");
     getClickedMyButton() = false;
     LevelInfoLayer::onPlay(sender);
 }

@@ -10,7 +10,7 @@
 	"name": "QuickPlay",
 	"version": "v1.0.0",
 	"developer": "ProvenVolcano",
-	"description": "",
+	"description": "Allows you to start levels from level list cells",
 	"dependencies": {
 		"geode.node-ids": ">=v1.25.0"
 	},
@@ -29,7 +29,7 @@
 			"type": "bool",
 			"name": "Open comments",
 			"description": "Opens comments if the level or songs aren't downloaded.",
-			"default": true
+			"default": false
 		}
 	}
 }
