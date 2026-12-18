@@ -38,6 +38,7 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
         }
     );
 
+    m_fields->myButton->setID("play-button"_spr);
     auto defButtonPosition = m_button->getPosition();
 
     if (m_compactView) {
