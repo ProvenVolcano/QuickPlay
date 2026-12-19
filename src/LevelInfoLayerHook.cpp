@@ -7,24 +7,11 @@
 
 using namespace geode::prelude;
 
-bool MyLevelInfoLayer::shouldDownloadLevel() {
-    m_fields.self();
-    const bool result = LevelInfoLayer::shouldDownloadLevel();
-
-    if (!Mod::get()->getSettingValue<bool>("song-download-setting")) {
-        m_fields->m_allSoundsDownloaded = true;
-    }
-
-    if (!result) {
-        getLevelDownloaded() = true;
-        if (!m_fields->m_allSoundsDownloaded) {
-            if (auto myCustomSW = static_cast<MyCustomSongWidget*>(m_songWidget)) {
-                myCustomSW->tryStartDownload();
-            }
-        }
-        tryToStartLevel();
+bool MyLevelInfoLayer::init(GJGameLevel *level, bool challenge) {
+    if (!LevelInfoLayer::init(level, challenge)) {
         return false;
     }
+    m_fields.self();
     return true;
 }
 
@@ -45,6 +32,26 @@ void MyLevelInfoLayer::openComments() {
 
 void MyLevelInfoLayer::onEnterTransitionDidFinish() {
     LevelInfoLayer::onEnterTransitionDidFinish();
+
+    bool playBtnVisible = false;
+    if (m_playBtnMenu) {
+        playBtnVisible = m_playBtnMenu->isVisible();
+    }
+
+    if (!Mod::get()->getSettingValue<bool>("song-download-setting")) {
+        m_fields->m_allSoundsDownloaded = true;
+    }
+
+    if (playBtnVisible) {
+        getLevelDownloaded() = true;
+        if (!m_fields->m_allSoundsDownloaded) {
+            if (auto myCustomSW = static_cast<MyCustomSongWidget*>(m_songWidget)) {
+                myCustomSW->tryStartDownload();
+            }
+        }
+        tryToStartLevel();
+    }
+
     tryOpenComments();
 }
 

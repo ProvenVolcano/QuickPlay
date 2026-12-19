@@ -20,7 +20,7 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
         }
     };
 
-    bool shouldDownloadLevel();
+    bool init(GJGameLevel* level, bool challenge);
 
     void tryToStartLevel();
 
