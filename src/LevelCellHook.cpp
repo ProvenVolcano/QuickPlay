@@ -39,15 +39,24 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     );
 
     m_fields->myButton->setID("play-button"_spr);
+
     auto defButtonPosition = m_button->getPosition();
+    auto betterInfo = m_mainLayer->getChildByID("cvolton.betterinfo/level-id-label");
 
     if (m_compactView) {
+        if (betterInfo) {
+            betterInfo->setPositionX(betterInfo->getPositionX() - 30);
+        }
         m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 0)); // 42, -135
         m_button->setPositionX(defButtonPosition.x - 35.5f); // x: -1
         m_button->setScale(0.625f);
         m_button->m_baseScale = 0.625f;
     } else {
-        m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 14)); // 38, -101
+
+        if (betterInfo) {
+            m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 11)); // 38, -104
+        } else m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 14)); // 38, -101
+
         m_button->setPosition(defButtonPosition + CCPoint(8.5f, -26)); // 38, -141
         m_button->setScale(0.75f);
         m_button->m_baseScale = 0.75f;
