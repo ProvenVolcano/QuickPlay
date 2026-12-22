@@ -15,6 +15,8 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES}
         src/LevelCellHook.hpp
         src/CustomSongWidgetHook.hpp
         src/LevelInfoLayerHook.hpp
+        src/FLAlertLayerHook.cpp
+        src/FLAlertLayerHook.hpp
 )
 
 if (NOT DEFINED ENV{GEODE_SDK})

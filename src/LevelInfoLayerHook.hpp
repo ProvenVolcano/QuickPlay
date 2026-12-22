@@ -26,8 +26,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
     void levelDownloadFinished(GJGameLevel *level) override;
 
-    void onPlay(CCObject* sender);
-
     void tempOnPlay();
 
     void openComments();
@@ -39,4 +37,6 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
     void tryOpenComments();
 
     void onEnterTransitionDidFinish() override;
+
+    void skipLoadSavePopup();
 };

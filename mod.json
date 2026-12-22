@@ -30,6 +30,12 @@
 			"name": "Open comments",
 			"description": "Opens comments if the level or songs aren't downloaded.",
 			"default": false
+		},
+		"platformer-popup-setting": {
+			"type": "bool",
+			"name": "Play from checkpoint",
+			"description": "Automatically plays a platformer level from a saved checkpoint, if it exists, skipping the \"Load Save\" popup.",
+			"default": false
 		}
 	}
 }

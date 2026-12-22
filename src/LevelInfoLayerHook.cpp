@@ -102,7 +102,7 @@ void MyLevelInfoLayer::tempOnPlay() {
     }
 }
 
-void MyLevelInfoLayer::onPlay(CCObject* sender) {
-    getClickedMyButton() = false;
-    LevelInfoLayer::onPlay(sender);
+void MyLevelInfoLayer::skipLoadSavePopup() {
+    m_loadPlatformerSave = true;
+    onPlay(nullptr);
 }
