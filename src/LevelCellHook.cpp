@@ -18,11 +18,7 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     }
 
     auto playButtonSprite = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
-    if (m_compactView) {
-        playButtonSprite->setScale(0.5f);
-    } else {
-        playButtonSprite->setScale(0.6f);
-    }
+    playButtonSprite->setScale(m_compactView ? 0.44f : 0.575f);
 
     m_fields->myButton = Button::createWithNode(
         playButtonSprite,
@@ -41,31 +37,32 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     m_fields->myButton->setID("play-button"_spr);
 
     auto defButtonPosition = m_button->getPosition();
-    auto betterInfo = m_mainLayer->getChildByID("cvolton.betterinfo/level-id-label");
 
     if (m_compactView) {
-        if (betterInfo) {
-            betterInfo->setPositionX(betterInfo->getPositionX() - 30);
-        }
         m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 0)); // 42, -135
-        m_button->setPositionX(defButtonPosition.x - 35.5f); // x: -1
+        m_button->setPositionX(defButtonPosition.x - 29.5f); // x: -1
         m_button->setScale(0.625f);
         m_button->m_baseScale = 0.625f;
     } else {
+        moveLevelSizeLabel();
 
-        if (betterInfo) {
-            m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 11)); // 38, -104
-        } else m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 14)); // 38, -101
+        if (auto biLabel = m_mainLayer->getChildByID("cvolton.betterinfo/level-id-label"); level->m_recallDailyID > 0) {
+            biLabel->setScale(0.55f);
+            m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 5));
+            m_button->setPosition(defButtonPosition + CCPoint(8.5f, -31));
+        } else {
+            m_fields->myButton->setPosition(defButtonPosition + CCPoint(8.5f, 12)); // 38, -103
+            m_button->setPosition(defButtonPosition + CCPoint(8.5f, -24)); // 38, -139
+        }
 
-        m_button->setPosition(defButtonPosition + CCPoint(8.5f, -26)); // 38, -141
-        m_button->setScale(0.75f);
-        m_button->m_baseScale = 0.75f;
+        m_button->setScale(0.725f);
+        m_button->m_baseScale = 0.725f;
     }
 
     if (m_toggler) {
         float togglerX = m_toggler->getPositionX();
         if (m_compactView) {
-            m_toggler->setPositionX(togglerX - 23); // -30.5
+            m_toggler->setPositionX(togglerX - 17); // -30.5
             m_toggler->setScale(0.8f);
         } else {
             m_toggler->setPositionX(togglerX + 22.5f); // x: 2
@@ -99,6 +96,19 @@ void MyLevelCell::loadCustomLevelCell() {
     LevelCell::loadCustomLevelCell();
     if (m_fields->correctLevelCell && !m_compactView && !m_mainMenu->getChildByIDRecursive("recall-container-sprite")) {
         moveInfoSprites();
+    }
+}
+
+void MyLevelCell::moveLevelSizeLabel() {
+    auto lvlSizeLabel = m_mainLayer->getChildByID("hiimjustin000.level_size/size-label");
+    auto demonListLabel = m_mainLayer->getChildByID("hiimjustin000.integrated_demonlist/level-rank-label");
+
+    log::debug("Size Label: {}, Demon Label: {}", lvlSizeLabel, demonListLabel);
+    if (lvlSizeLabel && demonListLabel) {
+        auto position = m_mainLayer->getChildByID("hiimjustin000.level_size/size-label")->getPosition();
+        m_mainLayer->getChildByID("hiimjustin000.level_size/size-label")->setPosition(position + CCPoint(-57, 67.5));
+    }  else if (lvlSizeLabel) {
+        lvlSizeLabel->setZOrder(3);
     }
 }
 

@@ -30,5 +30,13 @@ class $modify(MyLevelCell, LevelCell) {
     void loadCustomLevelCell();
     void moveInfoSprites();
     void updateCellMode(int mode);
+    void moveLevelSizeLabel();
+    void checkForOtherLabels();
+
+    static void onModify(auto& self) {
+        if (!self.setHookPriorityAfterPost("LevelCell::loadFromLevel", "hiimjustin000.integrated_demonlist")) {
+            log::warn("Failed to set hook priority.");
+        }
+    }
 };
 
