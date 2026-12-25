@@ -103,10 +103,8 @@ void MyLevelCell::moveLevelSizeLabel() {
     auto lvlSizeLabel = m_mainLayer->getChildByID("hiimjustin000.level_size/size-label");
     auto demonListLabel = m_mainLayer->getChildByID("hiimjustin000.integrated_demonlist/level-rank-label");
 
-    log::debug("Size Label: {}, Demon Label: {}", lvlSizeLabel, demonListLabel);
     if (lvlSizeLabel && demonListLabel) {
-        auto position = m_mainLayer->getChildByID("hiimjustin000.level_size/size-label")->getPosition();
-        m_mainLayer->getChildByID("hiimjustin000.level_size/size-label")->setPosition(position + CCPoint(-57, 67.5));
+        lvlSizeLabel->setPosition(lvlSizeLabel->getPosition() + CCPoint(-57, 67.5));
     }  else if (lvlSizeLabel) {
         lvlSizeLabel->setZOrder(3);
     }

@@ -8,7 +8,7 @@
 	},
 	"id": "provenvolcano.quickplay",
 	"name": "QuickPlay",
-	"version": "v1.0.2",
+	"version": "v1.1.0",
 	"developer": "ProvenVolcano",
 	"description": "Allows you to start levels from level list cells",
 	"dependencies": {
