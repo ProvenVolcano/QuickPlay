@@ -1,4 +1,4 @@
-# 1.1.0
+# 1.1.1
  * Play from platformer checkpoint setting
  * Improved compatibility with other mods
 
