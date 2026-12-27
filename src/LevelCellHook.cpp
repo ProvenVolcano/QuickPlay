@@ -23,7 +23,6 @@ void MyLevelCell::loadFromLevel(GJGameLevel *level) {
     m_fields->myButton = Button::createWithNode(
         playButtonSprite,
         [this](Button *sender) {
-            //getClickedMyButton() = true;
 
             auto viewButton = m_mainMenu->getChildByID("view-button");
             if (!viewButton) viewButton = m_mainMenu->getChildByIndex(0);

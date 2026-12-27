@@ -3,8 +3,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 
-#include "LevelCellHook.hpp"
-
 using namespace geode::prelude;
 
 class $modify(MyLevelInfoLayer, LevelInfoLayer) {
