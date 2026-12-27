@@ -6,6 +6,9 @@
 using namespace geode::prelude;
 
 class $modify(MyCustomSongWidget, CustomSongWidget) {
+    struct Fields {
+        MyLevelInfoLayer* infoLayer;
+    };
     void tryStartDownload();
 
     void activateDownloadButton();

@@ -7,26 +7,24 @@
 using namespace geode::prelude;
 
 bool MyCustomSongWidget::setAllSoundsDownloaded() {
-    auto temp = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()));
-    if (temp) {
-        temp->m_fields->m_allSoundsDownloaded = true;
+    //auto temp = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()));
+    if (m_fields->infoLayer) {
+        m_fields->infoLayer->m_fields->m_allSoundsDownloaded = true;
         return true;
     }
     return false;
 }
 
 void MyCustomSongWidget::activateDownloadButton() {
-    if (m_downloadBtn->isVisible() && getClickedMyButton() && getLevelDownloaded() && Mod::get()->getSettingValue<bool>("song-download-setting")) {
+    if (m_fields->infoLayer && m_downloadBtn->isVisible() && m_fields->infoLayer->m_fields->clickedMyButton &&  m_fields->infoLayer->m_fields->levelDownloaded && Mod::get()->getSettingValue<bool>("song-download-setting")) {
         m_downloadBtn->activate();
     }
 }
 
 void MyCustomSongWidget::tryCheckStartLevel() {
-    if (!m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() &&
-        getClickedMyButton() && getLevelDownloaded() && setAllSoundsDownloaded()) {
-        if (auto myLvlInfoLayer = static_cast<MyLevelInfoLayer*>(cast::typeinfo_cast<LevelInfoLayer*>(getParent()))) {
-            myLvlInfoLayer->tryToStartLevel();
-        }
+    if (m_fields->infoLayer && !m_downloadBtn->isVisible() && !m_cancelDownloadBtn->isVisible() &&
+        m_fields->infoLayer->m_fields->clickedMyButton &&  m_fields->infoLayer->m_fields->levelDownloaded && setAllSoundsDownloaded()) {
+        m_fields->infoLayer->tryToStartLevel();
     }
 }
 
@@ -51,7 +49,8 @@ void MyCustomSongWidget::tryStartDownload() {
 }
 
 void MyCustomSongWidget::onCancelDownload(CCObject *sender) {
-    getClickedMyButton() = false;
+    //getClickedMyButton() = false;
+    m_fields->infoLayer->m_fields->clickedMyButton = false;
     CustomSongWidget::onCancelDownload(sender);
 }
 
@@ -62,16 +61,17 @@ void MyCustomSongWidget::updateError(GJSongError errorType) {
 
 void MyCustomSongWidget::closeComments() {
     auto infoLayer = getParent()->getParent()->getChildByID("InfoLayer");
-    if (infoLayer && getOpenedComments()) {
+    if (infoLayer) {
         if (auto infoLayerCast = cast::typeinfo_cast<InfoLayer*>(infoLayer)) {
             infoLayerCast->onClose(nullptr);
-            getOpenedComments() = false;
+            //getOpenedComments() = false;
         }
     }
 }
 
 void MyCustomSongWidget::closeCommentsWrapper() {
-    if (getClickedMyButton()) {
+    if (m_fields->infoLayer && m_fields->infoLayer->m_fields->clickedMyButton && m_fields->infoLayer->m_fields->openedComments) {
+        //m_fields->infoLayer->m_fields->openedComments = false;
         this->runAction(CCSequence::create(
             CCDelayTime::create(0.f),
             CCCallFunc::create(this, callfunc_selector(MyCustomSongWidget::closeComments)),
@@ -83,11 +83,15 @@ void MyCustomSongWidget::closeCommentsWrapper() {
 void MyCustomSongWidget::downloadSongFailed(int id, GJSongError errorType) {
     CustomSongWidget::downloadSongFailed(id, errorType);
     closeCommentsWrapper();
+    //getClickedMyButton() = false;
+    m_fields->infoLayer->m_fields->clickedMyButton = false;
 }
 
 
 void MyCustomSongWidget::downloadSFXFailed(int id, GJSongError errorType) {
     CustomSongWidget::downloadSFXFailed(id, errorType);
     closeCommentsWrapper();
+    //getClickedMyButton() = false;
+    m_fields->infoLayer->m_fields->clickedMyButton = false;
 }
 

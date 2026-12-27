@@ -5,7 +5,7 @@
 
 using namespace geode::prelude;
 
-inline bool& getClickedMyButton() {
+/*inline bool& getClickedMyButton() {
     static bool val{false};
     return val;
 }
@@ -16,6 +16,17 @@ inline bool& getLevelDownloaded() {
 }
 
 inline bool& getOpenedComments() {
+    static bool val{false};
+    return val;
+}
+
+inline bool& getLevelStarted() {
+    static bool val{true};
+    return val;
+}
+*/
+
+inline bool& getFromMyButton() {
     static bool val{false};
     return val;
 }

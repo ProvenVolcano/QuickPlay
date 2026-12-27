@@ -11,13 +11,9 @@ class $modify(MyLevelInfoLayer, LevelInfoLayer) {
 
     struct Fields {
         bool m_allSoundsDownloaded = false;
-        bool levelStarted = false;
-
-        ~Fields() {
-            getClickedMyButton() = false;
-            getLevelDownloaded() = false;
-            getOpenedComments() = false;
-        }
+        bool clickedMyButton = false;
+        bool levelDownloaded = false;
+        bool openedComments = false;
     };
 
     bool init(GJGameLevel* level, bool challenge);
